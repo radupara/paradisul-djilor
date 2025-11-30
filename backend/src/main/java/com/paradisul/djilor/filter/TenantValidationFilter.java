@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -30,9 +31,11 @@ public class TenantValidationFilter extends OncePerRequestFilter {
     private static final Logger logger = LoggerFactory.getLogger(TenantValidationFilter.class);
     
     @Autowired
+    @Lazy
     private DJRepository djRepository;
     
     @Autowired
+    @Lazy
     private TenantRepository tenantRepository;
     
     @Override
