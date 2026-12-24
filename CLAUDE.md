@@ -7,7 +7,8 @@ Proprietar/dezvoltator unic: Radu (DJ, comunicare în **română**).
 ## Citește întâi
 
 1. `docs/ARCHITECTURE.md` — deciziile de arhitectură (bătute în cuie; nu le redeschide)
-2. `docs/TASKS.md` — roadmap cu taskuri bifabile; AICI vezi la ce se lucrează
+2. `docs/TASKS.md` — roadmap cu taskuri bifabile; AICI vezi la ce se lucrează.
+   Începe cu secțiunea **„Unde am rămas”** de sus: starea, ce urmează, ce așteaptă de la Radu
 3. `docs/SETUP.md` — pașii manuali pe Vercel/Neon/Stripe/Resend (îi face doar proprietarul)
 
 Skill-uri disponibile: `/project-context` (încarcă contextul la început de sesiune),
@@ -40,10 +41,14 @@ Skill-uri disponibile: `/project-context` (încarcă contextul la început de se
   microservicii, CI/CD suplimentar (Vercel git-push-deploy e suficient).
 - Bifează taskurile în `docs/TASKS.md` pe măsură ce le termini; adaugă taskuri noi acolo,
   nu în fișiere separate.
+- **Salvează progresul mereu**: după fiecare pas terminat (nu doar la final de fază)
+  actualizează „Unde am rămas” din `docs/TASKS.md` — stare, ultimul pas, ce urmează,
+  decizii/pași manuali care așteaptă de la Radu, note tehnice pentru sesiunea următoare.
+  Radu poate închide sesiunea oricând; o sesiune nouă trebuie să continue doar din docs.
 - Taskurile marcate **MANUAL (proprietar)** nu pot fi făcute de Claude — anunță-l pe Radu
   explicit ce are de făcut (vezi `docs/SETUP.md`).
-- `frontend/` = vechiul Angular, DOAR referință vizuală până la paritate; nu lucra în el.
-  `backend/` (Spring Boot) și `agent-os/` au fost șterse — nu recrea nimic din ele.
+- `frontend/` (Angular), `backend/` (Spring Boot) și `agent-os/` au fost șterse — nu recrea
+  nimic din ele (există în istoria git).
 - Verifică buildul înainte de a declara un task gata: `cd web && npm run build`.
 - Landing page-ul e în `web/src/components/home/`; designul de referință e în `docs/design-landing/`.
   Orice modificare respectă §9 (viteză) — vezi taskul de viteză deschis din TASKS.md.

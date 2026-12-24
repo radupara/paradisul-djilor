@@ -12,7 +12,9 @@ utilizatorul să repete explicațiile.
 
 1. Citește, în ordine:
    - `docs/ARCHITECTURE.md` — deciziile de arhitectură (consens final; NU le redeschide)
-   - `docs/TASKS.md` — roadmap; identifică faza curentă = prima fază cu taskuri nebifate
+   - `docs/TASKS.md` — începe cu secțiunea **„Unde am rămas”** (starea lăsată de sesiunea
+     anterioară, decizii care așteaptă); apoi roadmap-ul: faza curentă = prima fază cu
+     taskuri nebifate
    - `docs/SETUP.md` — doar dacă discuția atinge Vercel/Neon/Stripe/Resend/domenii
 2. Verifică starea reală a codului față de TASKS.md (un task bifat trebuie să existe în
    cod; unul nebifat nu):
@@ -30,7 +32,7 @@ utilizatorul să repete explicațiile.
   tabel + Row Level Security. Interzis: schema-per-tenant, baze separate, API între site-uri.
 - Două domenii pe același proiect Vercel: `paradisuldjilor.ro` (landing + dashboard DJ),
   `portalclienti.ro` + wildcard `{dj-slug}.portalclienti.ro` (portal clienți whitelabel).
-  Rutare pe Host în `web/src/middleware.ts`. Subdomeniul = branding, nu securitate.
+  Rutare pe Host în `web/src/proxy.ts` (Next 16). Subdomeniul = branding, nu securitate.
 - Un singur plan de abonament: monthly + trial, Stripe Checkout + Customer Portal + webhook.
 - Remindere: Vercel Cron zilnic + Resend, idempotent prin tabela `sent_emails`.
 - Portal client: pagină cu 6 taburi (Mireasa, Mirele, Nașii, Invitații, Melodiile,

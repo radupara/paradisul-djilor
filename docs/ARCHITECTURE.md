@@ -254,19 +254,18 @@ pensionare-workspace/
 │   ├── ARCHITECTURE.md  ← acest fișier
 │   ├── TASKS.md         ← roadmap cu taskuri bifabile
 │   └── SETUP.md         ← pașii manuali pe Vercel/Neon/Stripe/Resend/domenii
-├── web/                 ← aplicația Next.js (SINGURA aplicație; Root Directory pe Vercel)
-│   ├── vercel.json      ← regiunea funcțiilor (`fra1`) + Fluid compute — vezi §9.1
-│   ├── src/app/         ← App Router: (marketing), (dj), (portal), api/
-│   ├── src/components/  ← home/ = landing-ul nou (design: docs/design-landing/)
-│   ├── src/db/          ← Pool singleton, schema Drizzle, `withDj()` (RLS), Data Access
-│   │                       Layer (`server-only`, verifică sesiune + rol + 2FA) — §5.3
-│   ├── src/i18n/        ← ro.json, en.json (RO default, EN secundar)
-│   ├── src/proxy.ts     ← rutare pe Host (domenii + subdomenii DJ)
-│   └── public/images/   ← asset-uri (hero, frames pentru zoom-scroll)
-└── frontend/            ← VECHIUL Angular; DOAR referință vizuală; se șterge după paritate
+└── web/                 ← aplicația Next.js (SINGURA aplicație; Root Directory pe Vercel)
+    ├── vercel.json      ← regiunea funcțiilor (`fra1`) + Fluid compute — vezi §9.1
+    ├── src/app/         ← App Router: (marketing), (dj), (portal), api/
+    ├── src/components/  ← home/ = landing-ul nou (design: docs/design-landing/)
+    ├── src/db/          ← Pool singleton, schema Drizzle, `withDj()` (RLS), Data Access
+    │                       Layer (`server-only`, verifică sesiune + rol + 2FA) — §5.3
+    ├── src/i18n/        ← ro.json, en.json (RO default, EN secundar)
+    ├── src/proxy.ts     ← rutare pe Host (domenii + subdomenii DJ)
+    └── public/images/   ← asset-uri (hero, frames pentru zoom-scroll)
 ```
 
-Șterse definitiv (există în istoria git dacă e nevoie): `backend/` (Spring Boot),
+Șterse definitiv (există în istoria git dacă e nevoie): `frontend/` (Angular), `backend/` (Spring Boot),
 `agent-os/` (sistemul vechi de speci), `.claude/agents/agent-os`, `.claude/commands/agent-os`.
 
 ## 8. Convenții de lucru

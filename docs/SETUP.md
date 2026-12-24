@@ -26,8 +26,9 @@ Un site e spart cel mai des prin contul de admin al infrastructurii, nu prin cod
 
 1. **Vercel → proiectul existent → Settings → Build & Deployment → Root Directory**:
    setează `web` (în loc de root). Framework preset: Next.js (îl detectează singur).
-   - Atât timp cât Root Directory rămâne pe root, Vercel va servi în continuare vechiul
-     Angular — nimic nu se strică între timp.
+   - `web` e un **folder** din repo, nu un branch; branch-ul de producție rămâne `main`.
+   - Angular a fost șters: cu Root Directory pe root, deploy-ul nu va mai merge.
+     Setează `web` **înainte** de push. Build/Output/Install Command: fără Override.
 2. Push pe `main` → verifică deploy-ul. Local poți verifica oricând cu
    `cd web && npm run dev` → http://localhost:3000.
    - **Regiunea funcțiilor** se setează din cod (`web/vercel.json` → `fra1`, Frankfurt);

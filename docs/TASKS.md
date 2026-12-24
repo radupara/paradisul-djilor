@@ -11,6 +11,41 @@
 > **Securitatea, la fel** (`ARCHITECTURE.md` §5): sesiune + rol verificate pe server în
 > fiecare acțiune, date doar prin Data Access Layer, input validat cu Zod, 2FA obligatoriu.
 
+## Unde am rămas (jurnal de predare între sesiuni)
+
+> Claude actualizează secțiunea asta **după fiecare pas terminat** (nu doar la final de
+> fază), ca o sesiune nouă să știe exact de unde continuă. Scurt: stare, ce urmează,
+> ce așteaptă de la Radu. Istoricul detaliat stă în taskurile de mai jos și în git.
+
+**Actualizat:** 2026-12-24
+
+- **Stare:** Faza 0. Landing-ul cu design nou e gata (toate secțiunile + Contact cu
+  Resend). Build verde, `/` static, comis de Radu (`e89d9c8`). Angular șters
+  local (`frontend/` + `package.json`/`vercel.json` din root) — **necomis**; Radu setează
+  întâi Root Directory = `web` pe Vercel, apoi comite și face push.
+- **Ultimul pas făcut:** secțiunea Contact (`PROMPT-contact.md`). Netestat: trimiterea
+  reală prin Resend și Reply — lipsește cheia (task MANUAL mai jos).
+- **Așteaptă de la Radu (decizii, nu le lua singur):**
+  - 2FA pentru DJ: în docs e **obligatoriu**, dar Radu a zis inițial „posibilitate” —
+    neconfirmat; întreabă-l înainte de Faza 1 (taskul 2FA)
+  - Viteza landing (LCP ~4,9 s față de 2,5 s): alege varianta (a)–(d) din taskul de viteză
+  - Element vizual de securitate (2FA) — de discutat cu designerul
+  - Preț: 50 lei/lună + perioada de probă
+- **Așteaptă de la Radu (MANUAL):** variabilele Resend + test real; Vercel Root
+  Directory = `web`; 2FA pe conturi + Dependabot; Speed Insights în dashboard; pozele
+  cu watermark; contul Neon (blochează Faza 1).
+- **Următorul task de cod** (dacă Radu nu cere altceva): Speed Insights
+  (`@vercel/speed-insights`), apoi viteza landing după decizie, apoi Faza 1.
+- **Note tehnice:**
+  - Testare vizuală: `npm run build` + `npx next start -p 3200`, apoi Chrome. Pentru
+    viewport exact: iframe same-origin scalat. Oprește serverul la final.
+  - La pornire Next dă un avertisment `partialPrefetching` (cu `cacheComponents`) —
+    existent dinainte, neatins.
+  - `LanguageProvider` nu pune `<html lang>` când restaurează limba din localStorage
+    (existent dinainte); Contact ocolește asta cu `lang={locale}` pe secțiune.
+  - `docs/design-landing/README.md` (al designerului) încă scrie Contact „de făcut” —
+    lăsat neatins.
+
 ## Faza 0 — Migrare fundație (Angular → Next.js)
 
 - [x] Consens arhitectură: 1 bază Neon, 1 schema, `dj_id` + RLS, 1 app Next.js, 2 domenii
@@ -75,8 +110,8 @@
       every couple's — is protected by two-factor authentication: besides your password,
       you sign in with a code from the authenticator app on your phone.”
     - EN bullet Pricing: “2FA-secured accounts, for you and your couples”
-- [ ] Ștergere `frontend/` (Angular) + `package.json`/`vercel.json` din root, după
-      confirmarea parității vizuale și a deploy-ului
+- [x] Ștergere `frontend/` (Angular) + `package.json`/`vercel.json` din root (cerută de
+      Radu pe 2026-12-24)
 
 ## Faza 1 — Baza de date și autentificare
 

@@ -28,7 +28,9 @@ Scop: progres disciplinat pe `docs/TASKS.md`, un task (sau un grup mic coerent) 
    remindere, webhook Stripe) scrie un test. Pentru taskuri cu date: numără drumurile
    la DB și confirmă bugetele din §9.6.
 5. Actualizează `docs/TASKS.md`: bifează `[x]` task-ul terminat; dacă ai descoperit
-   sub-taskuri noi, adaugă-le acolo (nu în fișiere separate).
+   sub-taskuri noi, adaugă-le acolo (nu în fișiere separate). Actualizează și secțiunea
+   **„Unde am rămas”** (stare, ultimul pas, ce urmează, ce așteaptă de la Radu) — și pe
+   parcurs, după fiecare pas mai mare, nu doar la final.
 6. Raportează în **română**: ce ai făcut, cum ai verificat, care e următorul task și
    dacă există pași MANUALI care blochează continuarea.
 
