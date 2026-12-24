@@ -87,7 +87,7 @@
   "auth": {
     "loginTitle": "DJ Login",
     "registerTitle": "Create a DJ Account",
-    "comingSoon": "Coming soon — this page is under construction.",
+    "comingSoon": "This will be available soon.",
     "backHome": "Back to homepage"
   },
   "portal": {
@@ -555,6 +555,7 @@
       "note": "We only use your details to reply to you.",
       "emailError": "Enter a valid email so we know where to reply.",
       "failed": "Your message wasn't sent. Everything you wrote is still here, try again.",
+      "soon": "This will be available soon.",
       "sentTitle": "Message sent.",
       "sentBody": "We'll reply to {email}.",
       "again": "Write another message"

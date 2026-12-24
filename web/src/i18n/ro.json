@@ -87,7 +87,7 @@
   "auth": {
     "loginTitle": "Autentificare DJ",
     "registerTitle": "Creează cont de DJ",
-    "comingSoon": "În curând — această pagină este în construcție.",
+    "comingSoon": "Va fi posibil în curând.",
     "backHome": "Înapoi la pagina principală"
   },
   "portal": {
@@ -555,6 +555,7 @@
       "note": "Folosim datele doar ca să-ți răspundem.",
       "emailError": "Scrie un email valid, ca să avem unde să-ți răspundem.",
       "failed": "Mesajul n-a plecat. Tot ce ai scris e aici, apasă din nou.",
+      "soon": "Va fi posibil în curând.",
       "sentTitle": "Mesaj trimis.",
       "sentBody": "Îți răspundem la {email}.",
       "again": "Scrie alt mesaj"

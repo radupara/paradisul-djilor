@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { missingContactEnv } from "./env";
 import { EMAIL_RE, LIMITS, type ContactResult } from "./rules";
 
 /**
@@ -19,8 +20,6 @@ const schema = z.object({
   locale: z.enum(["ro", "en"]).catch("ro"),
 });
 
-const ENV = ["RESEND_API_KEY", "CONTACT_TO", "CONTACT_FROM"] as const;
-
 export async function sendContact(input: unknown): Promise<ContactResult> {
   const parsed = schema.safeParse(input);
   if (!parsed.success) {
@@ -32,7 +31,7 @@ export async function sendContact(input: unknown): Promise<ContactResult> {
   // Robot: răspundem ca la succes și nu trimitem nimic.
   if (data.website) return { ok: true };
 
-  const missing = ENV.filter((k) => !process.env[k]);
+  const missing = missingContactEnv();
   if (missing.length) {
     console.error(`[contact] lipsește variabila de mediu: ${missing.join(", ")}`);
     return { ok: false, reason: "send" };

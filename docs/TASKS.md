@@ -23,7 +23,9 @@
   Resend). Build verde, `/` static, comis de Radu (`e89d9c8`). Angular șters
   local (`frontend/` + `package.json`/`vercel.json` din root) — **necomis**; Radu setează
   întâi Root Directory = `web` pe Vercel, apoi comite și face push.
-- **Ultimul pas făcut:** secțiunea Contact (`PROMPT-contact.md`). Netestat: trimiterea
+- **Ultimul pas făcut:** fără Resend, Contact arată „Va fi posibil în curând.” (`ready`,
+  decis la build în `page.tsx`); `/login` și `/register` arată același mesaj până la
+  Faza 1. Necomis. Înainte: secțiunea Contact (`PROMPT-contact.md`). Netestat: trimiterea
   reală prin Resend și Reply — lipsește cheia (task MANUAL mai jos).
 - **Așteaptă de la Radu (decizii, nu le lua singur):**
   - 2FA pentru DJ: în docs e **obligatoriu**, dar Radu a zis inițial „posibilitate” —

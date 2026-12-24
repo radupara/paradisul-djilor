@@ -19,7 +19,7 @@ interface ScrollCraftApi {
   mount: (root: HTMLElement) => { destroy: () => void };
 }
 
-export function LandingPage() {
+export function LandingPage({ contactReady }: { contactReady: boolean }) {
   const { locale } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
 
@@ -75,7 +75,7 @@ export function LandingPage() {
         <Night />
         <Price />
         <Faq />
-        <Contact />
+        <Contact ready={contactReady} />
         <Final />
       </main>
     </div>

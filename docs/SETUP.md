@@ -72,7 +72,8 @@ Un site e spart cel mai des prin contul de admin al infrastructurii, nu prin cod
    (până verifici domeniul). **Atenție:** `onboarding@resend.dev` trimite doar către adresa
    contului tău Resend, deci `CONTACT_TO` trebuie să fie aceea până la pasul 11. După
    verificarea domeniului, `CONTACT_FROM` devine ceva de genul `contact@paradisuldjilor.ro`.
-   Fără una dintre cele trei variabile, formularul arată „Mesajul n-a plecat”.
+   Fără una dintre cele trei variabile, butonul arată „Va fi posibil în curând.”; se
+   decide la build, deci după ce le adaugi în Vercel fă un deploy nou.
 
 ## Faza 5 (plăți)
 

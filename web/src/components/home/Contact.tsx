@@ -5,11 +5,13 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import { sendContact } from "@/lib/contact/action";
 import { EMAIL_RE, LIMITS, type ContactResult } from "@/lib/contact/rules";
 
-export function Contact() {
+/** `ready` = false cât timp Resend nu e configurat: butonul spune doar „în curând”. */
+export function Contact({ ready }: { ready: boolean }) {
   const { dict, locale } = useLanguage();
   const t = dict.home.contact;
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [soon, setSoon] = useState(false);
   const [emailBad, setEmailBad] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const section = useRef<HTMLElement>(null);
@@ -38,6 +40,10 @@ export function Contact() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (sending) return;
+    if (!ready) {
+      setSoon(true);
+      return;
+    }
     const form = new FormData(e.currentTarget);
     const field = (k: string) => String(form.get(k) ?? "");
     const email = field("email").trim();
@@ -184,6 +190,12 @@ export function Contact() {
                 <label htmlFor="contact-website">Website</label>
                 <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
+
+              {soon && (
+                <p className="pd-contact__soon" role="status">
+                  {t.soon}
+                </p>
+              )}
 
               {failed && (
                 <p className="pd-contact__error" role="alert">
