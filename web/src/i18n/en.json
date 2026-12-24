@@ -1,0 +1,567 @@
+{
+  "header": {
+    "logo": "DJ's Paradise",
+    "nav": {
+      "about": "About",
+      "pricing": "Pricing",
+      "contact": "Contact"
+    },
+    "login": "Login",
+    "register": "Register"
+  },
+  "landing": {
+    "hero": {
+      "title": "Welcome to DJ's Paradise",
+      "subtitles": [
+        "Never Miss a Client Detail Again!",
+        "Spend Less Time Organizing. More Time Performing.",
+        "One Platform. All Your Client Needs.",
+        "Turn Client Chaos Into Event Gold.",
+        "Your Clients Organized. Your Events Flawless.",
+        "Your Complete DJ Year: Tracked, Organized, Optimized.",
+        "Stop Chasing Clients for Information.",
+        "Automate Reminders. Book More Events.",
+        "Client Details at Your Fingertips. Always.",
+        "Event Details, Timeline, Reminders — All Synced.",
+        "Organize your work Smarter.",
+        "The Command Center Every DJ Needs!"
+      ],
+      "ctaPrimary": "Start Now",
+      "ctaSecondary": "Learn More"
+    },
+    "features": {
+      "title": "Features",
+      "items": [
+        {
+          "title": "Professional Profile Management",
+          "description": "Create and manage your professional DJ profile"
+        },
+        {
+          "title": "Clients Dashboard",
+          "description": "Manage all your clients in one place"
+        },
+        {
+          "title": "Monthly Subscription",
+          "description": "Flexible monthly subscription — pause off-season, come back anytime"
+        },
+        {
+          "title": "Stripe Payment Support",
+          "description": "Secure payment processing with Stripe"
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Pricing",
+      "sectionTitle": "One subscription. Everything you need.",
+      "sectionSubtitle": "All features included, no complicated tiers",
+      "currency": "EUR",
+      "perMonth": "/ month",
+      "includes": "INCLUDES",
+      "plan": {
+        "name": "Monthly Subscription",
+        "description": "The Complete DJ Command Center",
+        "price": "10",
+        "features": [
+          "Client details at your fingertips. Always.",
+          "Event details, timeline, reminders — all synced",
+          "A dedicated client portal with your branding",
+          "Automated email reminders to your clients",
+          "PDF export with the full event sheet",
+          "Stop chasing clients for information"
+        ],
+        "trialNote": "Free trial included. Cancel anytime, come back anytime.",
+        "buttonText": "Subscribe Now"
+      }
+    },
+    "cta": {
+      "title": "Join Now",
+      "description": "This app will facilitate communication between the DJ and the DJ's clients."
+    },
+    "footer": {
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "contact": "Contact",
+      "rights": "All rights reserved."
+    }
+  },
+  "auth": {
+    "loginTitle": "DJ Login",
+    "registerTitle": "Create a DJ Account",
+    "comingSoon": "Coming soon — this page is under construction.",
+    "backHome": "Back to homepage"
+  },
+  "portal": {
+    "wip": "The client portal is under construction.",
+    "djLabel": "DJ portal for"
+  },
+  "common": {
+    "language": "Language"
+  },
+  "home": {
+    "nav": {
+      "how": "How it works",
+      "year": "Your year",
+      "price": "Pricing",
+      "faq": "Questions",
+      "contact": "Contact",
+      "open": "Open menu",
+      "close": "Close menu",
+      "home": "DJ's Paradise, back to top"
+    },
+    "cta": "Start free",
+    "hero": {
+      "title": [
+        "You play the music.",
+        "We remember the rest."
+      ],
+      "sub": "Every wedding of your year, with couples, songs and schedule, in one place. They fill it in, you mix.",
+      "secondary": "See how it works",
+      "djAlt": "DJ behind the decks, microphone in hand and one arm raised"
+    },
+    "chaos": {
+      "before": "This is a wedding inside your phone.",
+      "beforeSub": "Midnight messages, a spreadsheet, three missed calls. And you are the one who has to remember it all.",
+      "after": "This is the same wedding in Paradise.",
+      "afterSub": "Every detail lands where it belongs, on a single sheet. Open it on your phone or export it as a PDF.",
+      "couple": "Ioana and Mihai",
+      "date": "Saturday, 12 June 2027",
+      "place": "Manor, Snagov",
+      "example": "Example",
+      "pdf": "The sheet exports to PDF",
+      "rows": [
+        [
+          "The bride",
+          "Ioana Marin"
+        ],
+        [
+          "The groom",
+          "Mihai Dobre"
+        ],
+        [
+          "Godparents",
+          "Andreea and Vlad Stan"
+        ],
+        [
+          "Guests",
+          "212, including 30 children"
+        ],
+        [
+          "Songs",
+          "First dance: Perfect, Ed Sheeran"
+        ],
+        [
+          "Songs",
+          "No manele. One, at the end."
+        ],
+        [
+          "The day",
+          "Couple's entrance at 19:30"
+        ],
+        [
+          "The day",
+          "Cake at 01:00"
+        ]
+      ],
+      "frags": [
+        {
+          "kind": "file",
+          "row": 0,
+          "a": "weddings_2027_FINAL_v3(2).xlsx",
+          "b": "edited yesterday, 02:14"
+        },
+        {
+          "kind": "call",
+          "row": 1,
+          "a": "Mihai (groom)",
+          "b": "3 missed calls"
+        },
+        {
+          "kind": "chat",
+          "row": 2,
+          "a": "We changed the godparents. Tell you tomorrow",
+          "b": "23:47"
+        },
+        {
+          "kind": "cells",
+          "row": 3,
+          "a": "guests",
+          "b": "180|220|???"
+        },
+        {
+          "kind": "chat",
+          "row": 4,
+          "a": "First dance is still Perfect. Or not. Will confirm",
+          "b": "00:12"
+        },
+        {
+          "kind": "chat",
+          "row": 5,
+          "a": "No manele. Fine, one. At the end",
+          "b": "00:13"
+        },
+        {
+          "kind": "voice",
+          "row": 6,
+          "a": "Bride's mother",
+          "b": "4:12"
+        },
+        {
+          "kind": "note",
+          "row": 7,
+          "a": "cake at 12?? or 1. call the godfather!",
+          "b": ""
+        },
+        {
+          "kind": "chat",
+          "row": -1,
+          "a": "Did you see what I sent yesterday?",
+          "b": "08:03"
+        },
+        {
+          "kind": "call",
+          "row": -1,
+          "a": "Unknown number",
+          "b": "missed call"
+        },
+        {
+          "kind": "chat",
+          "row": -1,
+          "a": "How much do we still owe you?",
+          "b": "13:20"
+        }
+      ]
+    },
+    "portal": {
+      "title": "Couples fill it in themselves. Under your name.",
+      "body": "Each couple gets a link to your portal. They fill it in when they have time, come back when they change their mind, and you hear about it right away.",
+      "nameLabel": "Your stage name",
+      "nameDefault": "DJ Paradise",
+      "logoLabel": "Logo or photo",
+      "logoBtn": "Choose a photo",
+      "logoNote": "It stays in your browser, this is only a preview.",
+      "address": "Your portal address",
+      "hello": "Hello, Ioana and Mihai",
+      "tabs": [
+        "The bride",
+        "The groom",
+        "Godparents",
+        "Guests",
+        "Songs",
+        "The day"
+      ],
+      "fields": [
+        [
+          [
+            "Full name",
+            "Ioana Marin"
+          ],
+          [
+            "How should we announce you",
+            "Just Ioana"
+          ]
+        ],
+        [
+          [
+            "Full name",
+            "Mihai Dobre"
+          ],
+          [
+            "Your entrance song",
+            "A Sky Full of Stars, Coldplay"
+          ]
+        ],
+        [
+          [
+            "Godparents' names",
+            "Andreea and Vlad Stan"
+          ],
+          [
+            "Their song",
+            "September, Earth, Wind & Fire"
+          ]
+        ],
+        [
+          [
+            "How many guests",
+            "212, including 30 children"
+          ],
+          [
+            "Who gets a shout-out",
+            "The grandparents from Bacău"
+          ]
+        ],
+        [
+          [
+            "First dance",
+            "Perfect, Ed Sheeran"
+          ],
+          [
+            "What should never play",
+            "Manele, except one at the end"
+          ]
+        ],
+        [
+          [
+            "Couple's entrance",
+            "19:30"
+          ],
+          [
+            "Cake",
+            "01:00"
+          ]
+        ]
+      ],
+      "saving": "Saving",
+      "saved": "Saved",
+      "djSide": "What you see",
+      "notif": "Ioana changed: {field}",
+      "notifIdle": "No new changes",
+      "hint": "Change the first dance and look below."
+    },
+    "year": {
+      "title": "Your whole year, on one record.",
+      "body": "Every notch is an event. See at a glance what is next, what is complete and who you are still waiting for.",
+      "drag": "Go on, spin it. We know you want to.",
+      "demo": "Demo data, {year} season",
+      "season": "Season",
+      "months": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "days": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "types": {
+        "nunta": "Wedding",
+        "botez": "Christening",
+        "firma": "Company party",
+        "revelion": "New Year's Eve"
+      },
+      "venues": {
+        "cort": "Marquee",
+        "conac": "Manor",
+        "salon": "Ballroom",
+        "crama": "Winery",
+        "gradina": "Garden"
+      },
+      "complete": "The sheet is complete",
+      "waiting": "Still waiting for: {what}",
+      "deposit": "Deposit received",
+      "noDeposit": "Deposit not received",
+      "of": "of 6 sections",
+      "off": "Off-season",
+      "offBody": "Nothing on the record this month. Your subscription can stay off."
+    },
+    "remind": {
+      "title": "90, 30, 7. Not a single phone call.",
+      "body": "Choose the intervals and the wording once. From there the emails send themselves, and you get a notification when the couple fills something in.",
+      "steps": [
+        {
+          "d": 90,
+          "unit": "days",
+          "subject": "Ioana and Mihai, three months to go",
+          "text": "Fill in the basics: godparents, guests, venue."
+        },
+        {
+          "d": 30,
+          "unit": "days",
+          "subject": "Your song list is waiting",
+          "text": "First dance, entrance, and what should never play."
+        },
+        {
+          "d": 7,
+          "unit": "days",
+          "subject": "One last check before Saturday",
+          "text": "The evening, hour by hour. You can still change anything."
+        }
+      ],
+      "zero": "The wedding",
+      "zeroText": "The sheet is complete. You load the car."
+    },
+    "night": {
+      "title": "One night, end to end.",
+      "body": "Tonight's sheet is already on your phone. Scroll and mix it.",
+      "song": "Song",
+      "note": "Note",
+      "cues": [
+        {
+          "t": "18:15",
+          "title": "Guests arrive",
+          "song": "Lounge, low volume",
+          "note": "The godparents walk in first, at 18:30."
+        },
+        {
+          "t": "19:30",
+          "title": "The couple's entrance",
+          "song": "A Sky Full of Stars, Coldplay",
+          "note": "Start on the photographer's signal."
+        },
+        {
+          "t": "20:15",
+          "title": "First dance",
+          "song": "Perfect, Ed Sheeran",
+          "note": "From second 0:12. Low fog, yes."
+        },
+        {
+          "t": "21:30",
+          "title": "The hora",
+          "song": "Three horas back to back, no break",
+          "note": "The godmother leads, from stage left."
+        },
+        {
+          "t": "23:00",
+          "title": "Dance with the parents",
+          "song": "What a Wonderful World, Louis Armstrong",
+          "note": "Ioana with her father, then Mihai with his mother."
+        },
+        {
+          "t": "00:15",
+          "title": "Stealing the bride",
+          "song": "Mission: Impossible theme",
+          "note": "Ransom on the microphone. The godfather knows."
+        },
+        {
+          "t": "01:00",
+          "title": "The cake",
+          "song": "Viva la Vida, Coldplay",
+          "note": "Lights down. Sparklers cleared with the venue."
+        },
+        {
+          "t": "02:30",
+          "title": "Taking off the veil",
+          "song": "The godmother's pick",
+          "note": "Unmarried girls on the dance floor."
+        },
+        {
+          "t": "04:45",
+          "title": "Last song",
+          "song": "Chosen by the couple",
+          "note": "You have known it since March."
+        }
+      ],
+      "end": [
+        "It is morning.",
+        "And you forgot nothing."
+      ]
+    },
+    "price": {
+      "title": "{price} euros a month. Only in the months you play.",
+      "body": "One subscription with everything you saw above. Turn it off in the off-season, turn it back on when the season starts.",
+      "padsLabel": "Tap the months when you have events",
+      "monthsShort": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "sumMonths": [
+        "{n} active month",
+        "{n} active months"
+      ],
+      "sumTotal": "{total} euros a year",
+      "trial": "You start with a free trial. Cancel anytime, come back anytime.",
+      "includes": [
+        "All your clients and events, no tiers",
+        "A portal for couples, under your name",
+        "Automatic emails at your intervals",
+        "A notification when couples change something",
+        "Every event sheet as a PDF",
+        "Card payments through Stripe"
+      ]
+    },
+    "faq": {
+      "title": "Questions every DJ asks",
+      "items": [
+        {
+          "q": "Do couples have to create an account?",
+          "a": "No. You add them with a name and an email. They get an activation link, choose a password and land straight on their wedding."
+        },
+        {
+          "q": "Can other DJs see my clients?",
+          "a": "No. Each DJ only sees their own clients, and each couple only sees their own wedding."
+        },
+        {
+          "q": "Is my data, and my couples' data, safe?",
+          "a": "Yes. Every account, yours and every couple's, is protected by two-factor authentication (2FA): besides your password, you sign in with a code from the authenticator app on your phone."
+        },
+        {
+          "q": "What if they change their mind in the last week?",
+          "a": "They edit it in the portal, anytime. You get a notification with what changed, and the sheet is already up to date."
+        },
+        {
+          "q": "Do I pay in winter, when I have no events?",
+          "a": "You don't have to. Cancel when the season ends and start again when you have your first wedding."
+        },
+        {
+          "q": "How do I pay?",
+          "a": "By card, through Stripe. Your card details go to Stripe, not to us."
+        }
+      ]
+    },
+    "contact": {
+      "title": [
+        "Everyone asks",
+        "you for something.",
+        "Now you ask."
+      ],
+      "body": "Got a question, an idea, something you're missing? Your email is all we need. Fill in the rest only if you want to.",
+      "notes": [
+        {
+          "text": "Louder!",
+          "table": "table 9"
+        },
+        {
+          "text": "Quieter, please.",
+          "table": "table 2"
+        },
+        {
+          "text": "A song for the godparents",
+          "table": "table 1"
+        }
+      ],
+      "email": "Email",
+      "name": "Your name",
+      "phone": "Phone",
+      "message": "Your message",
+      "emailPlaceholder": "dj@example.com",
+      "required": "required",
+      "optional": "optional",
+      "send": "Send message",
+      "sending": "Sending",
+      "note": "We only use your details to reply to you.",
+      "emailError": "Enter a valid email so we know where to reply.",
+      "failed": "Your message wasn't sent. Everything you wrote is still here, try again.",
+      "sentTitle": "Message sent.",
+      "sentBody": "We'll reply to {email}.",
+      "again": "Write another message"
+    },
+    "final": {
+      "title": "The season starts before the first wedding.",
+      "body": "Add your first couple today. The rest of the year falls into place."
+    }
+  }
+}

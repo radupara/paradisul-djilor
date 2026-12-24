@@ -1,0 +1,567 @@
+{
+  "header": {
+    "logo": "Paradisul DJilor",
+    "nav": {
+      "about": "Despre",
+      "pricing": "Prețuri",
+      "contact": "Contact"
+    },
+    "login": "Autentificare",
+    "register": "Înregistrare"
+  },
+  "landing": {
+    "hero": {
+      "title": "Bun venit la Paradisul DJilor",
+      "subtitles": [
+        "Nu-ți mai pierde nici un detaliu despre client",
+        "Mai puțin timp pentru organizare. Mai mult timp pentru performanță!",
+        "O platformă: Toate nevoile clientului tău.",
+        "Transformă haosul clienților în aur pentru evenimente.",
+        "Clienții tăi organizați. Evenimentele tale perfecte!",
+        "Anul complet unui DJ: urmărit, organizat, optimizat.",
+        "Încetează să alergi după informații de la clienți.",
+        "Automatizează reamintirile. Rezervă mai multe evenimente.",
+        "Detaliile clienților la îndemână. Întotdeauna!",
+        "Detalii despre eveniment, cronologie, reamintiri — toate sincronizate.",
+        "Organizează-ți munca inteligent.",
+        "Centrul de comandă de care fiecare DJ are nevoie!"
+      ],
+      "ctaPrimary": "Începe acum",
+      "ctaSecondary": "Află mai multe"
+    },
+    "features": {
+      "title": "Funcționalități",
+      "items": [
+        {
+          "title": "Gestionare profil profesional",
+          "description": "Creează și gestionează profilul tău profesional de DJ"
+        },
+        {
+          "title": "Tabel cu clienți",
+          "description": "Gestionează toți clienții într-un singur loc"
+        },
+        {
+          "title": "Abonament lunar",
+          "description": "Abonament lunar flexibil — pauză în extrasezon, revii când vrei"
+        },
+        {
+          "title": "Suport pentru plăți Stripe",
+          "description": "Procesare sigură a plăților cu Stripe"
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Prețuri",
+      "sectionTitle": "Un singur abonament. Tot ce ai nevoie.",
+      "sectionSubtitle": "Toate funcționalitățile incluse, fără pachete complicate",
+      "currency": "RON",
+      "perMonth": "/ lună",
+      "includes": "INCLUDE",
+      "plan": {
+        "name": "Abonament lunar",
+        "description": "Centrul de comandă complet pentru DJ",
+        "price": "50",
+        "features": [
+          "Detaliile clienților la îndemână. Întotdeauna",
+          "Detalii eveniment, cronologie, remindere — toate sincronizate",
+          "Portal dedicat pentru clienții tăi, cu brandingul tău",
+          "Remindere automate pe email către clienți",
+          "Export PDF cu fișa completă a evenimentului",
+          "Nu mai alerga după informații de la clienți"
+        ],
+        "trialNote": "Include perioadă de probă gratuită. Anulezi oricând, revii oricând.",
+        "buttonText": "Abonează-te acum"
+      }
+    },
+    "cta": {
+      "title": "Alătură-te acum",
+      "description": "Această aplicație va facilita comunicarea între DJ și clienții DJ-ului."
+    },
+    "footer": {
+      "terms": "Termeni și condiții",
+      "privacy": "Politica de confidențialitate",
+      "contact": "Contact",
+      "rights": "Toate drepturile rezervate."
+    }
+  },
+  "auth": {
+    "loginTitle": "Autentificare DJ",
+    "registerTitle": "Creează cont de DJ",
+    "comingSoon": "În curând — această pagină este în construcție.",
+    "backHome": "Înapoi la pagina principală"
+  },
+  "portal": {
+    "wip": "Portalul clienților este în construcție.",
+    "djLabel": "Portalul DJ-ului"
+  },
+  "common": {
+    "language": "Limbă"
+  },
+  "home": {
+    "nav": {
+      "how": "Cum funcționează",
+      "year": "Anul tău",
+      "price": "Preț",
+      "faq": "Întrebări",
+      "contact": "Contact",
+      "open": "Deschide meniul",
+      "close": "Închide meniul",
+      "home": "Paradisul DJilor, sus"
+    },
+    "cta": "Începe gratuit",
+    "hero": {
+      "title": [
+        "Tu pui muzica.",
+        "Noi ținem minte restul."
+      ],
+      "sub": "Toate nunțile tale dintr-un an, cu miri, melodii și program, într-un singur loc. Mirii completează, tu mixezi.",
+      "secondary": "Vezi cum funcționează",
+      "djAlt": "DJ la consolă, cu microfonul în mână și brațul ridicat"
+    },
+    "chaos": {
+      "before": "Așa arată o nuntă în telefonul tău.",
+      "beforeSub": "Mesaje la miezul nopții, un Excel, trei apeluri pierdute. Și tu trebuie să le ții minte pe toate.",
+      "after": "Așa arată în Paradis.",
+      "afterSub": "Fiecare detaliu ajunge la locul lui, într-o singură fișă. O deschizi pe telefon sau o scoți în PDF.",
+      "couple": "Ioana și Mihai",
+      "date": "sâmbătă, 12 iunie 2027",
+      "place": "Conac, Snagov",
+      "example": "Exemplu",
+      "pdf": "Fișa se exportă în PDF",
+      "rows": [
+        [
+          "Mireasa",
+          "Ioana Marin"
+        ],
+        [
+          "Mirele",
+          "Mihai Dobre"
+        ],
+        [
+          "Nașii",
+          "Andreea și Vlad Stan"
+        ],
+        [
+          "Invitații",
+          "212, din care 30 de copii"
+        ],
+        [
+          "Melodiile",
+          "Primul dans: Perfect, Ed Sheeran"
+        ],
+        [
+          "Melodiile",
+          "Fără manele. Una, la final."
+        ],
+        [
+          "Ziua nunții",
+          "Intrarea mirilor la 19:30"
+        ],
+        [
+          "Ziua nunții",
+          "Tortul la 01:00"
+        ]
+      ],
+      "frags": [
+        {
+          "kind": "file",
+          "row": 0,
+          "a": "nunti_2027_FINAL_v3(2).xlsx",
+          "b": "modificat ieri, 02:14"
+        },
+        {
+          "kind": "call",
+          "row": 1,
+          "a": "Mihai (mirele)",
+          "b": "3 apeluri pierdute"
+        },
+        {
+          "kind": "chat",
+          "row": 2,
+          "a": "Nașii sunt alții acum. Îți zic mâine",
+          "b": "23:47"
+        },
+        {
+          "kind": "cells",
+          "row": 3,
+          "a": "invitați",
+          "b": "180|220|???"
+        },
+        {
+          "kind": "chat",
+          "row": 4,
+          "a": "Primul dans rămâne Perfect. Sau nu. Revin",
+          "b": "00:12"
+        },
+        {
+          "kind": "chat",
+          "row": 5,
+          "a": "Fără manele. Bine, una. La final",
+          "b": "00:13"
+        },
+        {
+          "kind": "voice",
+          "row": 6,
+          "a": "Mama miresei",
+          "b": "4:12"
+        },
+        {
+          "kind": "note",
+          "row": 7,
+          "a": "tort la 12?? sau la 1. sună-l pe naș!",
+          "b": ""
+        },
+        {
+          "kind": "chat",
+          "row": -1,
+          "a": "Ai văzut ce ți-am scris ieri?",
+          "b": "08:03"
+        },
+        {
+          "kind": "call",
+          "row": -1,
+          "a": "Număr necunoscut",
+          "b": "apel pierdut"
+        },
+        {
+          "kind": "chat",
+          "row": -1,
+          "a": "Cât mai avem de plată?",
+          "b": "13:20"
+        }
+      ]
+    },
+    "portal": {
+      "title": "Mirii completează singuri. Sub numele tău.",
+      "body": "Fiecare cuplu primește un link către portalul tău. Completează când are timp, revine când se răzgândește, iar tu afli imediat ce s-a schimbat.",
+      "nameLabel": "Numele tău de scenă",
+      "nameDefault": "DJ Paradise",
+      "logoLabel": "Logo sau poză",
+      "logoBtn": "Alege o poză",
+      "logoNote": "Rămâne în browserul tău, e doar previzualizare.",
+      "address": "Adresa portalului tău",
+      "hello": "Bună, Ioana și Mihai",
+      "tabs": [
+        "Mireasa",
+        "Mirele",
+        "Nașii",
+        "Invitații",
+        "Melodiile",
+        "Ziua nunții"
+      ],
+      "fields": [
+        [
+          [
+            "Numele complet",
+            "Ioana Marin"
+          ],
+          [
+            "Cum vrei să fii anunțată la microfon",
+            "Doar Ioana"
+          ]
+        ],
+        [
+          [
+            "Numele complet",
+            "Mihai Dobre"
+          ],
+          [
+            "Cu ce melodie intri",
+            "A Sky Full of Stars, Coldplay"
+          ]
+        ],
+        [
+          [
+            "Numele nașilor",
+            "Andreea și Vlad Stan"
+          ],
+          [
+            "Melodia lor",
+            "September, Earth, Wind & Fire"
+          ]
+        ],
+        [
+          [
+            "Câți invitați vin",
+            "212, din care 30 de copii"
+          ],
+          [
+            "Pe cine salutăm la microfon",
+            "Bunicii din Bacău"
+          ]
+        ],
+        [
+          [
+            "Primul dans",
+            "Perfect, Ed Sheeran"
+          ],
+          [
+            "Ce să nu se audă deloc",
+            "Manele, în afară de una la final"
+          ]
+        ],
+        [
+          [
+            "Intrarea mirilor",
+            "19:30"
+          ],
+          [
+            "Tortul",
+            "01:00"
+          ]
+        ]
+      ],
+      "saving": "Se salvează",
+      "saved": "Salvat",
+      "djSide": "Ce vezi tu",
+      "notif": "Ioana a schimbat: {field}",
+      "notifIdle": "Nicio modificare nouă",
+      "hint": "Schimbă primul dans și uită-te jos."
+    },
+    "year": {
+      "title": "Tot anul tău, pe o singură placă.",
+      "body": "Fiecare crestătură e un eveniment. Vezi dintr-o privire ce urmează, ce e complet și pe cine mai aștepți.",
+      "drag": "Trage de placă. Știm că vrei.",
+      "demo": "Date demonstrative, sezonul {year}",
+      "season": "Sezonul",
+      "months": [
+        "ianuarie",
+        "februarie",
+        "martie",
+        "aprilie",
+        "mai",
+        "iunie",
+        "iulie",
+        "august",
+        "septembrie",
+        "octombrie",
+        "noiembrie",
+        "decembrie"
+      ],
+      "days": [
+        "duminică",
+        "luni",
+        "marți",
+        "miercuri",
+        "joi",
+        "vineri",
+        "sâmbătă"
+      ],
+      "types": {
+        "nunta": "Nuntă",
+        "botez": "Botez",
+        "firma": "Petrecere de firmă",
+        "revelion": "Revelion"
+      },
+      "venues": {
+        "cort": "Cort",
+        "conac": "Conac",
+        "salon": "Salon",
+        "crama": "Cramă",
+        "gradina": "Grădină"
+      },
+      "complete": "Fișa e completă",
+      "waiting": "Mai aștepți: {what}",
+      "deposit": "Avans primit",
+      "noDeposit": "Avans neîncasat",
+      "of": "din 6 secțiuni",
+      "off": "Extrasezon",
+      "offBody": "Nimic pe placă luna asta. Abonamentul poate sta oprit."
+    },
+    "remind": {
+      "title": "90, 30, 7. Fără niciun telefon.",
+      "body": "Alegi o dată intervalele și textul. De acolo, emailurile pleacă singure, iar tu primești o notificare când mirii completează.",
+      "steps": [
+        {
+          "d": 90,
+          "unit": "de zile",
+          "subject": "Ioana și Mihai, mai sunt trei luni",
+          "text": "Completați datele de bază: nașii, invitații, locația."
+        },
+        {
+          "d": 30,
+          "unit": "de zile",
+          "subject": "Lista de melodii vă așteaptă",
+          "text": "Primul dans, intrarea și ce să nu se audă deloc."
+        },
+        {
+          "d": 7,
+          "unit": "zile",
+          "subject": "Ultima verificare înainte de sâmbătă",
+          "text": "Programul serii, pe ore. Mai puteți schimba orice."
+        }
+      ],
+      "zero": "Nunta",
+      "zeroText": "Fișa e completă. Tu încarci mașina."
+    },
+    "night": {
+      "title": "O noapte, cap-coadă.",
+      "body": "Fișa serii e deja pe telefonul tău. Derulează și mixeaz-o.",
+      "song": "Melodia",
+      "note": "Notă",
+      "cues": [
+        {
+          "t": "18:15",
+          "title": "Sosesc invitații",
+          "song": "Lounge, volum mic",
+          "note": "Nașii intră primii, la 18:30."
+        },
+        {
+          "t": "19:30",
+          "title": "Intrarea mirilor",
+          "song": "A Sky Full of Stars, Coldplay",
+          "note": "Pornești la semnul fotografului."
+        },
+        {
+          "t": "20:15",
+          "title": "Primul dans",
+          "song": "Perfect, Ed Sheeran",
+          "note": "De la secunda 0:12. Fum greu, da."
+        },
+        {
+          "t": "21:30",
+          "title": "Hora",
+          "song": "Trei hore legate, fără pauză",
+          "note": "Începe nașa, din stânga scenei."
+        },
+        {
+          "t": "23:00",
+          "title": "Dansul cu părinții",
+          "song": "What a Wonderful World, Louis Armstrong",
+          "note": "Ioana cu tatăl ei, apoi Mihai cu mama lui."
+        },
+        {
+          "t": "00:15",
+          "title": "Furatul miresei",
+          "song": "Mission: Impossible, tema",
+          "note": "Răscumpărarea la microfon. Nașul știe."
+        },
+        {
+          "t": "01:00",
+          "title": "Tortul",
+          "song": "Viva la Vida, Coldplay",
+          "note": "Lumini jos. Artificiile sunt confirmate cu localul."
+        },
+        {
+          "t": "02:30",
+          "title": "Scoaterea voalului",
+          "song": "Alegerea nașei",
+          "note": "Fetele nemăritate, pe ring."
+        },
+        {
+          "t": "04:45",
+          "title": "Ultima melodie",
+          "song": "Aleasă de miri",
+          "note": "Tu o știi din martie."
+        }
+      ],
+      "end": [
+        "S-a făcut dimineață.",
+        "Și n-ai uitat nimic."
+      ]
+    },
+    "price": {
+      "title": "{price} de lei pe lună. Doar în lunile în care mixezi.",
+      "body": "Un singur abonament, cu tot ce ai văzut mai sus. În extrasezon îl oprești, când începe sezonul îl repornești.",
+      "padsLabel": "Apasă lunile în care ai evenimente",
+      "monthsShort": [
+        "ian",
+        "feb",
+        "mar",
+        "apr",
+        "mai",
+        "iun",
+        "iul",
+        "aug",
+        "sep",
+        "oct",
+        "nov",
+        "dec"
+      ],
+      "sumMonths": [
+        "{n} lună activă",
+        "{n} luni active"
+      ],
+      "sumTotal": "{total} lei pe an",
+      "trial": "Începi cu o perioadă de probă gratuită. Anulezi oricând, revii oricând.",
+      "includes": [
+        "Toți clienții și toate evenimentele, fără pachete",
+        "Portal pentru miri, sub numele tău",
+        "Emailuri automate la intervalele tale",
+        "Notificare când mirii schimbă ceva",
+        "Fișa fiecărui eveniment, în PDF",
+        "Plata cu cardul, prin Stripe"
+      ]
+    },
+    "faq": {
+      "title": "Întrebările oricărui DJ",
+      "items": [
+        {
+          "q": "Mirii trebuie să-și facă singuri cont?",
+          "a": "Nu. Tu îi adaugi cu nume și email. Primesc un link de activare, își aleg parola și intră direct pe nunta lor."
+        },
+        {
+          "q": "Pot vedea alți DJ clienții mei?",
+          "a": "Nu. Fiecare DJ vede doar clienții lui, iar fiecare cuplu vede doar propria nuntă."
+        },
+        {
+          "q": "Datele mele și ale mirilor sunt în siguranță?",
+          "a": "Da. Fiecare cont, al tău și al fiecărui cuplu, e protejat cu autentificare în doi pași (2FA): pe lângă parolă, intri cu un cod generat de aplicația Authenticator de pe telefon."
+        },
+        {
+          "q": "Ce fac când se răzgândesc în ultima săptămână?",
+          "a": "Schimbă direct în portal, oricând. Tu primești o notificare cu ce s-a modificat, iar fișa e deja la zi."
+        },
+        {
+          "q": "Plătesc și iarna, când nu am evenimente?",
+          "a": "Nu e nevoie. Anulezi abonamentul când se termină sezonul și îl pornești din nou când ai prima nuntă."
+        },
+        {
+          "q": "Cum plătesc?",
+          "a": "Cu cardul, prin Stripe. Datele cardului ajung la Stripe, nu la noi."
+        }
+      ]
+    },
+    "contact": {
+      "title": [
+        "Toți îți cer",
+        "câte ceva.",
+        "Acum ceri tu."
+      ],
+      "body": "Ai o întrebare, o idee, ceva ce îți lipsește? Ne ajunge emailul tău. Restul completezi doar dacă vrei.",
+      "notes": [
+        {
+          "text": "Mai tare!",
+          "table": "masa 9"
+        },
+        {
+          "text": "Mai încet, vă rog.",
+          "table": "masa 2"
+        },
+        {
+          "text": "Dedicație pentru nași",
+          "table": "masa 1"
+        }
+      ],
+      "email": "Email",
+      "name": "Numele tău",
+      "phone": "Telefon",
+      "message": "Mesajul",
+      "emailPlaceholder": "dj@exemplu.ro",
+      "required": "obligatoriu",
+      "optional": "opțional",
+      "send": "Trimite mesajul",
+      "sending": "Se trimite",
+      "note": "Folosim datele doar ca să-ți răspundem.",
+      "emailError": "Scrie un email valid, ca să avem unde să-ți răspundem.",
+      "failed": "Mesajul n-a plecat. Tot ce ai scris e aici, apasă din nou.",
+      "sentTitle": "Mesaj trimis.",
+      "sentBody": "Îți răspundem la {email}.",
+      "again": "Scrie alt mesaj"
+    },
+    "final": {
+      "title": "Sezonul începe înainte de prima nuntă.",
+      "body": "Adaugă primul cuplu azi. Restul anului se așază singur."
+    }
+  }
+}

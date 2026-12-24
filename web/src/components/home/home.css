@@ -1,0 +1,2264 @@
+/* ==========================================================================
+   Landing page. Lumea: o nuntă de la ora albastră până dimineața.
+   Totul e sub .pd, deci nu atinge restul aplicației.
+   ========================================================================== */
+
+.pd {
+  --noapte: #0a1230;
+  --ora: #101c42; /* ora albastră */
+  --panou: #1a2a5c;
+  --bec: #ffb23e; /* becul cald, singurul accent */
+  --bec-zi: #a85600; /* același bec, pentru text pe lumină */
+  --cerneala: #f1f3fb;
+  --cerneala-2: #b4c0e4;
+  --zi: #e4edf6;
+  --zi-2: #f4f8fc;
+  --zi-cerneala: #14224a;
+  --zi-cerneala-2: #465580;
+  --linie: rgb(180 196 240 / 0.2);
+  --linie-zi: rgb(20 34 74 / 0.16);
+
+  /* peste ~1950px marginile cresc, ca toate secțiunile să rămână aliniate */
+  --gutter: max(clamp(1.25rem, 5.4vw, 6.5rem), calc((100vw - 110rem) / 2));
+  --r: 8px;
+  --r-mare: 16px;
+  --iese: cubic-bezier(0.23, 1, 0.32, 1);
+
+  position: relative;
+  background: var(--noapte);
+  color: var(--cerneala);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: clamp(1rem, 0.855rem + 0.3vw, 1.4rem);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+body:has(.pd) {
+  background: #0a1230;
+}
+.pd *,
+.pd *::before,
+.pd *::after {
+  box-sizing: border-box;
+}
+.pd :where(h1, h2, h3, p, ol, ul, dl, dd, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pd ::selection {
+  background: var(--bec);
+  color: var(--zi-cerneala);
+}
+.pd :focus-visible {
+  outline: 2px solid var(--bec);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.pd-day :focus-visible,
+.pd[data-ground="zi"] .pd-nav :focus-visible {
+  outline-color: var(--zi-cerneala);
+}
+.pd [id] {
+  scroll-margin-top: 0;
+}
+.pd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- tipografie */
+.pd-h2,
+.pd-hero__title,
+.pd-night__end {
+  font-stretch: 122%;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.pd-line {
+  display: block;
+}
+.pd-h2 {
+  font-size: clamp(2rem, 1.1rem + 3.2vw, 5.4rem);
+}
+.pd-lead {
+  margin-top: 1.25rem;
+  max-width: 34em;
+  color: var(--cerneala-2);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.pd-day .pd-lead {
+  color: var(--zi-cerneala-2);
+}
+.pd-wrap {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ------------------------------------------------------------------ butoane */
+.pd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--bec);
+  color: var(--zi-cerneala);
+  font: inherit;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 24px -10px rgb(4 8 26 / 0.6);
+  transition: background-color 160ms var(--iese), transform 120ms var(--iese);
+}
+.pd-btn--sm {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  font-size: 0.98rem;
+}
+.pd-btn--ghost {
+  background: transparent;
+  color: var(--cerneala);
+  box-shadow: inset 0 0 0 1px rgb(180 196 240 / 0.45);
+}
+.pd-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+@media (hover: hover) {
+  .pd-btn:hover {
+    background: #ffc365;
+  }
+  .pd-btn--ghost:hover {
+    background: rgb(180 196 240 / 0.14);
+  }
+}
+.pd-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+/* ---------------------------------------------------------------- scroll-craft
+   Doar mecanica de care avem nevoie din engine/scrollcraft.css (MIT, Nate Herk). */
+.pd .sc-stage,
+.pd [data-sc-stage] {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+.pd [data-sc-cue] {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.pd [data-sc-in],
+.pd [data-sc-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 620ms var(--iese), transform 620ms var(--iese);
+}
+.pd [data-sc-in].sc-in,
+.pd [data-sc-stagger] > .sc-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Straturile: secțiunea următoare urcă peste cea fixată dedesubt. */
+.pd-layer {
+  position: relative;
+  z-index: 2;
+}
+.pd-over {
+  min-height: 100vh; /* altfel s-ar vedea secțiunea acoperită */
+  margin-top: -100vh;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -30px 60px -20px rgb(3 6 20 / 0.65);
+}
+
+/* ---------------------------------------------------------------------- nav */
+.pd-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  height: 4.5rem;
+  padding-inline: var(--gutter);
+  color: var(--cerneala);
+  transition: background-color 260ms var(--iese), color 260ms var(--iese);
+}
+.pd[data-scrolled="1"] .pd-nav {
+  background: rgb(10 18 48 / 0.88);
+}
+.pd[data-ground="zi"] .pd-nav {
+  background: rgb(228 237 246 / 0.94);
+  color: var(--zi-cerneala);
+}
+.pd-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.pd-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
+  min-height: 2.75rem;
+  font-stretch: 118%;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.pd-nav__mark {
+  width: 2.9rem;
+  color: var(--bec);
+}
+.pd[data-ground="zi"] .pd-nav__mark {
+  color: inherit;
+}
+.pd-nav__links {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  font-size: 1rem;
+  font-weight: 550;
+}
+.pd-nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.pd-nav__links a::after {
+  content: "";
+  position: absolute;
+}
+@media (hover: hover) {
+  .pd-nav__links a:hover,
+  .pd-nav__login:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1px;
+  }
+}
+.pd-nav__side {
+  display: flex;
+  font-size: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 1.1rem;
+}
+.pd-nav__side .pd-btn {
+  color: var(--zi-cerneala);
+}
+.pd-nav__login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 550;
+}
+.pd-nav__lang {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pd-nav__links .pd-nav__lang {
+  display: none;
+  align-items: center;
+  justify-self: start;
+  min-height: 3.4rem;
+}
+.pd-nav__toggle,
+.pd-nav__login--menu {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------- hero */
+.pd-hero {
+  position: relative;
+}
+.pd-hero__stage {
+  --u: calc(91svh / 970); /* un pixel din poza originală */
+  background: var(--ora);
+}
+.pd-wall {
+  position: absolute;
+  inset: -3svh -2vw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1svh;
+  rotate: -3deg;
+  scale: 1.08;
+}
+.pd-wall__row {
+  flex: none;
+  height: 36svh;
+  will-change: transform;
+}
+.pd-wall__track {
+  display: flex;
+  gap: 1.1svh;
+  /* un spațiu și după ultima poză: jumătatea benzii = exact o perioadă, deci bucla nu sare */
+  padding-right: 1.1svh;
+  width: max-content;
+  height: 100%;
+  animation: pd-dreapta 120s linear infinite;
+  will-change: transform;
+}
+.pd-wall__track img {
+  flex: none;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+@keyframes pd-dreapta {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.pd-hero__grade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 70% at 74% 52%, rgb(16 28 66 / 0) 0%, rgb(16 28 66 / 0.35) 100%),
+    linear-gradient(90deg, rgb(10 18 48 / 0.9) 0%, rgb(12 21 54 / 0.78) 42%, rgb(16 28 66 / 0.52) 72%, rgb(16 28 66 / 0.6) 100%),
+    linear-gradient(0deg, rgb(10 18 48 / 0.85) 0%, rgb(10 18 48 / 0) 34%);
+}
+.pd-hero__title {
+  position: absolute;
+  left: var(--gutter);
+  top: 15svh;
+  z-index: 2;
+  max-width: 64vw;
+  font-size: clamp(2.7rem, min(6.9vw, 12.6svh), 8.2rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.045em;
+  will-change: transform;
+}
+.pd-hero__title span {
+  display: block;
+}
+.pd-rig {
+  position: absolute;
+  right: -5vw;
+  bottom: 0;
+  z-index: 3;
+  width: calc(994 * var(--u));
+  height: calc(970 * var(--u));
+  pointer-events: none;
+}
+.pd-rig img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  will-change: transform;
+}
+.pd-rig__dj {
+  left: calc(232 * var(--u));
+  top: calc(-48 * var(--u));
+  width: calc(612 * var(--u));
+  transform-origin: 50% 96%;
+}
+.pd-rig__deck {
+  left: 0;
+  bottom: 0;
+  width: calc(994 * var(--u));
+  transform-origin: 50% 100%;
+}
+.pd-hero__copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 8.5svh;
+  z-index: 4;
+  width: min(31rem, 40vw);
+  text-wrap: pretty;
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.28rem);
+  line-height: 1.45;
+}
+.pd-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--noapte);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------- haos */
+.pd-chaos {
+  background: var(--noapte);
+}
+.pd-chaos__stage {
+  border-radius: 28px 28px 0 0;
+}
+.pd-chaos__copy {
+  position: absolute;
+  left: var(--gutter);
+  top: 15svh;
+  width: min(38rem, 37vw);
+}
+.pd-chaos__copy > div {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.pd-sheet {
+  position: absolute;
+  right: var(--gutter);
+  top: 4.5rem;
+  bottom: 0;
+  width: min(36.5em, 47vw);
+  height: max-content;
+  margin-block: auto;
+  border-radius: var(--r-mare);
+  background: var(--zi-2);
+  color: var(--zi-cerneala);
+  box-shadow: 0 40px 90px -30px rgb(2 5 18 / 0.9);
+  opacity: 0;
+}
+.pd-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1.6rem 1.15rem;
+  border-bottom: 1px solid var(--linie-zi);
+}
+.pd-sheet__head > div {
+  flex: 1;
+}
+.pd-sheet__mark {
+  width: 3.4rem;
+}
+.pd-sheet h3 {
+  font-size: 1.5rem;
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.pd-sheet__head p {
+  color: var(--zi-cerneala-2);
+  font-size: 1rem;
+}
+.pd-tag {
+  align-self: flex-start;
+  color: var(--zi-cerneala-2);
+  font-size: 0.9rem;
+}
+.pd-sheet dl {
+  padding: 0.35rem 1.6rem;
+}
+.pd-sheet__row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 0.75rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.1rem;
+}
+.pd-sheet__row + .pd-sheet__row {
+  border-top: 1px solid rgb(20 34 74 / 0.09);
+}
+.pd-sheet dt {
+  color: var(--zi-cerneala-2);
+  font-size: 0.98rem;
+}
+.pd-sheet dd {
+  position: relative;
+  font-weight: 620;
+}
+.pd-sheet dd::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 46%;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 4px;
+  background: rgb(20 34 74 / 0.09);
+  transition: opacity 200ms;
+}
+.pd-sheet dd span {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 420ms var(--iese);
+}
+.pd-sheet__row i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(20 34 74 / 0.3);
+  transition: background-color 200ms, box-shadow 200ms;
+}
+.pd-sheet__row.is-on dd::before {
+  opacity: 0;
+}
+.pd-sheet__row.is-on dd span {
+  clip-path: inset(0);
+}
+.pd-sheet__row.is-on i {
+  background: var(--bec);
+  box-shadow: inset 0 0 0 1.5px #d98a14;
+}
+.pd-sheet__foot {
+  padding: 0.95rem 1.6rem 1.15rem;
+  border-top: 1px solid var(--linie-zi);
+  color: var(--zi-cerneala-2);
+  font-size: 1rem;
+  opacity: 0.25;
+  transition: opacity 300ms;
+}
+.pd-sheet__foot.is-on {
+  opacity: 1;
+}
+
+.pd-frags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pd-frag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 0.15rem;
+  max-width: 19rem;
+  color: var(--zi-cerneala);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  will-change: transform, opacity;
+  box-shadow: 0 18px 36px -14px rgb(2 5 18 / 0.8);
+}
+.pd-frag strong {
+  font-weight: 560;
+}
+.pd-frag small {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.pd-frag--chat {
+  padding: 0.75rem 1rem 0.6rem;
+  border-radius: 16px 16px 16px 4px;
+  background: #d5e0fb;
+}
+.pd-frag--chat small {
+  justify-self: end;
+}
+.pd-frag--call,
+.pd-frag--file {
+  padding: 0.8rem 1.1rem;
+  border-radius: 12px;
+  background: #2b3d7a;
+  color: var(--cerneala);
+}
+.pd-frag--call small {
+  color: #ffb9a6;
+  opacity: 1;
+}
+.pd-frag--file {
+  border-radius: 6px;
+  background: #f4f8fc;
+  color: var(--zi-cerneala);
+}
+.pd-frag--file strong {
+  font-stretch: 88%;
+}
+.pd-frag--cells {
+  display: flex;
+  gap: 0;
+  background: #fff;
+}
+.pd-frag--cells > * {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #b8c5dd;
+  margin: 0 -1px 0 0;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.pd-frag--cells strong {
+  background: #dfe8f3;
+}
+.pd-frag--voice {
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.8rem;
+  padding: 0.7rem 1rem;
+  border-radius: 16px 16px 4px 16px;
+  background: #d5e0fb;
+}
+.pd-frag__wave {
+  grid-row: span 2;
+  width: 7rem;
+  fill: #41568f;
+}
+.pd-frag--note {
+  max-width: 13rem;
+  padding: 1.1rem 1.1rem 1.4rem;
+  background: var(--bec);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+/* ------------------------------------------------------------------- portal */
+.pd-portal {
+  display: grid;
+  align-items: center;
+  z-index: 3;
+  background: var(--ora);
+  padding-block: clamp(5rem, 13vh, 9rem);
+}
+.pd-portal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: center;
+}
+.pd-portal .pd-h2 {
+  font-size: clamp(2rem, 0.1rem + 3.5vw, 4.6rem);
+}
+.pd-field {
+  margin-top: 2.25rem;
+}
+.pd-field label,
+.pd-field > span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.pd-field input:not([type="file"]) {
+  width: 100%;
+  max-width: 26rem;
+  height: 3.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgb(180 196 240 / 0.5);
+  border-radius: var(--r);
+  background: rgb(10 18 48 / 0.55);
+  color: var(--cerneala);
+  font: inherit;
+  font-size: 1.45rem;
+  font-stretch: 115%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.pd-field--logo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1.4rem;
+}
+.pd-field--logo > span {
+  margin: 0;
+}
+.pd-field small {
+  flex-basis: 100%;
+  color: var(--cerneala-2);
+  font-size: 0.95rem;
+}
+.pd-window {
+  border-radius: var(--r-mare);
+  background: var(--zi-2);
+  color: var(--zi-cerneala);
+  box-shadow: 0 40px 90px -30px rgb(2 5 18 / 0.85);
+  overflow: hidden;
+}
+.pd-window__url {
+  padding: 0.8rem 1.5rem;
+  background: #d3def0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.pd-window__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem 1.1rem;
+}
+.pd-window__brand > div {
+  flex: 1;
+  min-width: 0;
+}
+.pd-window__brand strong {
+  display: block;
+  font-size: 1.45rem;
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.pd-window__brand div span {
+  color: var(--zi-cerneala-2);
+}
+.pd-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: var(--ora);
+  color: var(--bec);
+  font-size: 1.2rem;
+  font-stretch: 112%;
+  font-weight: 750;
+  overflow: hidden;
+}
+.pd-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pd-save {
+  color: var(--zi-cerneala-2);
+  font-size: 0.95rem;
+}
+.pd-save.is-saved {
+  color: var(--bec-zi);
+  font-weight: 650;
+}
+.pd-tabs {
+  display: flex;
+  gap: 0.2rem;
+  padding-inline: 1rem;
+  border-bottom: 1px solid var(--linie-zi);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pd-tabs button {
+  position: relative;
+  flex: none;
+  min-height: 2.9rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--zi-cerneala-2);
+  font: inherit;
+  font-size: 1rem;
+  font-stretch: 94%;
+  font-weight: 560;
+  cursor: pointer;
+}
+.pd-tabs button[aria-selected="true"] {
+  color: var(--zi-cerneala);
+  font-weight: 700;
+}
+.pd-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.6rem -1px;
+  height: 3px;
+  background: var(--bec);
+}
+.pd-window :focus-visible {
+  outline-color: var(--zi-cerneala);
+  outline-offset: -2px;
+}
+.pd-window__form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+.pd-window__form label > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--zi-cerneala-2);
+  font-size: 0.98rem;
+}
+.pd-window__form input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 0.9rem;
+  border: 1px solid #93a3c4;
+  border-radius: var(--r);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 560;
+}
+.pd-window__form p {
+  color: var(--zi-cerneala-2);
+  font-size: 0.98rem;
+}
+.pd-notice {
+  position: relative;
+  margin: -0.6rem 0 0 clamp(1rem, 6vw, 5rem);
+  padding: 1rem 1.3rem;
+  border-radius: 12px;
+  background: var(--panou);
+  box-shadow: 0 24px 50px -20px rgb(2 5 18 / 0.9), inset 0 0 0 1px var(--linie);
+}
+.pd-notice span {
+  display: block;
+  color: var(--cerneala-2);
+  font-size: 0.95rem;
+}
+.pd-notice strong {
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.pd-notice.is-new {
+  background: var(--bec);
+  color: var(--zi-cerneala);
+  animation: pd-soseste 380ms var(--iese);
+}
+.pd-notice.is-new span {
+  color: inherit;
+}
+@keyframes pd-soseste {
+  from {
+    transform: translateY(10px) scale(0.98);
+    opacity: 0.4;
+  }
+}
+
+/* ---------------------------------------------------------------------- an */
+.pd-year {
+  position: relative;
+  z-index: 1;
+}
+.pd-year__stage {
+  --d: min(132svh, 86vw);
+  --cx: 13vw;
+  --y: 55svh; /* linia acului */
+  background: linear-gradient(180deg, var(--ora) 0%, var(--noapte) 60%);
+}
+.pd-disc {
+  position: absolute;
+  left: calc(var(--cx) - var(--d) / 2);
+  top: calc(var(--y) - var(--d) / 2);
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  filter: drop-shadow(0 30px 60px rgb(2 4 16 / 0.8));
+}
+.pd-disc.is-held {
+  cursor: grabbing;
+}
+.pd-disc__spin {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.pd-disc svg {
+  width: 100%;
+  height: 100%;
+}
+.pd-disc__body {
+  fill: #060b1f;
+  stroke: #24346c;
+  stroke-width: 2;
+}
+.pd-disc__groove {
+  fill: none;
+  stroke: rgb(150 170 230 / 0.09);
+  stroke-width: 1;
+}
+.pd-disc__month {
+  stroke: rgb(180 196 240 / 0.28);
+  stroke-width: 1;
+}
+.pd-disc__label {
+  fill: #c3ceee;
+  font-size: 21px;
+  font-stretch: 90%;
+  font-weight: 560;
+}
+.pd-disc__event {
+  stroke: rgb(255 178 62 / 0.5);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pd-disc__event.is-full {
+  stroke: var(--bec);
+  stroke-width: 4;
+}
+.pd-disc__event.is-now {
+  stroke: #fff3dc;
+  stroke-width: 8;
+}
+.pd-disc__center {
+  fill: var(--bec);
+}
+.pd-disc__season,
+.pd-disc__year {
+  fill: var(--zi-cerneala);
+  text-anchor: middle;
+}
+.pd-disc__season {
+  font-size: 25px;
+  font-weight: 600;
+}
+.pd-disc__year {
+  font-size: 60px;
+  font-stretch: 120%;
+  font-weight: 780;
+  letter-spacing: -0.04em;
+}
+.pd-disc__hole {
+  fill: var(--noapte);
+}
+.pd-disc__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    rgb(190 206 255 / 0) 0deg,
+    rgb(190 206 255 / 0.13) 26deg,
+    rgb(190 206 255 / 0) 56deg,
+    rgb(190 206 255 / 0) 180deg,
+    rgb(255 190 110 / 0.13) 212deg,
+    rgb(255 190 110 / 0) 244deg
+  );
+  mask: radial-gradient(circle, transparent 34.6%, #000 34.8%);
+  pointer-events: none;
+}
+/* acul: rămâne pe loc, placa trece pe sub el */
+.pd-needle {
+  position: absolute;
+  top: var(--y);
+  left: calc(var(--cx) + var(--d) * 0.27);
+  width: calc(56vw - var(--cx) - var(--d) * 0.27);
+  height: 2px;
+  background: linear-gradient(90deg, #fff3dc, rgb(255 243 220 / 0.35));
+  pointer-events: none;
+}
+.pd-needle::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff3dc;
+  box-shadow: 0 2px 10px rgb(2 4 16 / 0.8);
+}
+.pd-year__copy {
+  position: absolute;
+  left: 58vw;
+  right: var(--gutter);
+  top: 13svh;
+}
+.pd-year__copy .pd-h2 {
+  font-size: clamp(1.9rem, 1rem + 2.35vw, 3.2rem);
+}
+.pd-event {
+  position: absolute;
+  left: 58vw;
+  right: var(--gutter);
+  top: calc(var(--y) - 1.35rem);
+}
+.pd-event__month {
+  color: var(--bec);
+  font-size: 1.6rem;
+  font-stretch: 118%;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+.pd-event__body {
+  min-height: 12.5rem;
+  margin-top: 0.6rem;
+  animation: pd-apare 180ms var(--iese);
+}
+/* pornește vizibil: la scroll rapid evenimentele se schimbă des și nu trebuie să clipească */
+@keyframes pd-apare {
+  from {
+    opacity: 0.5;
+    transform: translateY(4px);
+  }
+}
+.pd-event h3 {
+  font-size: clamp(1.6rem, 1.1rem + 1.35vw, 2.4rem);
+  font-stretch: 115%;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.pd-event__body p {
+  color: var(--cerneala-2);
+}
+.pd-event__body h3 + p {
+  margin-top: 0.4rem;
+}
+.pd-event__leds {
+  display: flex;
+  gap: 0.45rem;
+  margin: 1.1rem 0 0.7rem;
+}
+.pd-event__leds i {
+  width: 2.1rem;
+  height: 0.6rem;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px rgb(180 196 240 / 0.5);
+}
+.pd-event__leds i.is-on {
+  background: var(--bec);
+  box-shadow: none;
+}
+.pd-event .pd-event__state {
+  color: var(--cerneala);
+  font-weight: 600;
+}
+.pd-event .pd-event__pay.is-due {
+  color: #ffb9a6;
+}
+.pd-event__foot {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--linie);
+  color: var(--cerneala-2);
+  font-size: 0.98rem;
+}
+.pd-event__drag {
+  color: var(--cerneala);
+}
+
+/* ---------------------------------------------------------------- remindere */
+.pd-remind {
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  background: var(--ora);
+  padding-block: clamp(5rem, 14vh, 9rem);
+}
+/* în design, textul de sub titlu ține pe un singur rând la laptop */
+.pd-remind .pd-lead {
+  max-width: none;
+}
+.pd-axis {
+  container-type: inline-size;
+  position: relative;
+  height: 27rem;
+  margin-top: clamp(3rem, 9vh, 6rem);
+}
+.pd-axis::before,
+.pd-axis::after {
+  content: "";
+  position: absolute;
+  inset: 11.5rem 0 auto;
+  height: 2px;
+  background: rgb(180 196 240 / 0.3);
+}
+.pd-axis::after {
+  background: var(--bec);
+  transform-origin: 0 50%;
+  transform: scaleX(clamp(0, calc((var(--sc-p, 0) - 0.3) * 3.4), 1));
+}
+.pd-axis li {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  top: 0;
+  bottom: 0;
+}
+.pd-axis li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: calc(11.5rem - 7px);
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--bec);
+}
+.pd-axis li:first-child::before {
+  margin-left: 0;
+}
+.pd-axis strong {
+  position: absolute;
+  bottom: calc(100% - 10.6rem);
+  left: 0;
+  font-size: clamp(3rem, 1.4rem + 4.6vw, 6rem);
+  font-stretch: 122%;
+  font-weight: 780;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.pd-axis strong span {
+  font-size: 1.1rem;
+  font-stretch: 100%;
+  font-weight: 560;
+  letter-spacing: 0;
+  color: var(--cerneala-2);
+}
+.pd-mail {
+  position: absolute;
+  top: 13.4rem;
+  left: 0;
+  width: min(21rem, 27vw);
+  padding: 1.15rem 1.3rem 1.25rem;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--zi-2);
+  color: var(--zi-cerneala);
+  box-shadow: 0 24px 50px -22px rgb(2 5 18 / 0.9);
+}
+.pd-mail b {
+  display: block;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.pd-mail p {
+  margin-top: 0.4rem;
+  color: var(--zi-cerneala-2);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+/* tija dintre punct și email */
+.pd-mail::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: var(--stem, 0);
+  width: 2px;
+  height: 1.9rem;
+  background: var(--bec);
+}
+.pd-axis li:nth-child(3) strong {
+  left: auto;
+  right: -4.4rem;
+}
+.pd-axis li:nth-child(2) .pd-mail {
+  --stem: 12.5rem;
+  left: -12.5rem;
+  width: min(19rem, 25vw);
+  border-radius: 14px;
+}
+/* 7 zile e aproape lipit de nuntă, așa că emailul se aliniază la capătul axei */
+.pd-axis li:nth-child(3) .pd-mail {
+  --stem: calc(100% - 7.78cqw);
+  left: auto;
+  right: -7.78cqw;
+  width: min(17.5rem, 21vw);
+  border-radius: 14px;
+}
+.pd-axis .pd-axis__end strong {
+  bottom: auto;
+  top: 0;
+  left: auto;
+  right: 0;
+  padding: 0.25rem 0.8rem 0.3rem;
+  background: var(--bec);
+  color: var(--zi-cerneala);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.pd-axis .pd-axis__end::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2px;
+  height: 11.5rem;
+  background: var(--bec);
+}
+.pd-axis .pd-axis__end p {
+  display: none;
+}
+
+/* -------------------------------------------------------------------- noapte */
+.pd-night {
+  position: relative;
+  z-index: 3;
+  background: var(--ora);
+}
+.pd-night__stage {
+  --nk: var(--cerneala);
+  --na: var(--bec);
+  --day: 0;
+  color: var(--nk);
+  background: var(--ora);
+}
+.pd-sky {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+.pd-sky--dusk {
+  background:
+    radial-gradient(90% 46% at 62% 100%, rgb(255 166 84 / 0.85) 0%, rgb(214 104 92 / 0.5) 42%, rgb(90 60 110 / 0) 100%),
+    linear-gradient(180deg, #101c42 0%, #1c2c62 55%, #4d4378 100%);
+}
+.pd-sky--deep {
+  background: linear-gradient(180deg, #060b20 0%, #0a1230 60%, #101c42 100%);
+  opacity: 0;
+}
+.pd-sky--dawn {
+  background:
+    radial-gradient(80% 60% at 50% 104%, #ffd9a0 0%, rgb(244 154 116 / 0.9) 34%, rgb(160 96 128 / 0) 78%),
+    linear-gradient(180deg, #16234f 0%, #35457f 46%, #a9718f 82%, #f0a57f 100%);
+  opacity: 0;
+}
+.pd-sky--day {
+  background: linear-gradient(180deg, #bcd3ea 0%, #d6e4f1 45%, #f3e7dc 76%, #e4edf6 100%);
+  opacity: 0;
+}
+.pd-hill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  will-change: transform;
+}
+.pd-hill--far {
+  width: 170vw;
+  height: 27svh;
+  fill: color-mix(in srgb, #c3d5e8 calc(var(--day) * 100%), #0c1536);
+}
+.pd-hill--near {
+  width: 215vw;
+  height: auto;
+  fill: color-mix(in srgb, #e4edf6 calc(var(--day) * 100%), #050a1c);
+}
+.pd-hill__glow {
+  opacity: calc(1 - var(--day));
+}
+.pd-hill__rope {
+  fill: none;
+  stroke: color-mix(in srgb, #e4edf6 calc(var(--day) * 100%), #050a1c);
+  stroke-width: 2.5;
+}
+.pd-lights {
+  position: absolute;
+  left: -4vw;
+  top: 4.2rem;
+  width: 190vw;
+  min-width: 1500px;
+  height: auto;
+  overflow: visible;
+  will-change: transform;
+}
+.pd-lights path {
+  fill: none;
+  stroke: var(--nk);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+}
+.pd-lights circle {
+  fill: #ffd38a;
+  stroke: rgb(255 178 62 / 0.35);
+  stroke-width: 7;
+  transition: fill 300ms, stroke 300ms;
+}
+.pd-lights circle.is-off {
+  fill: rgb(20 34 74 / 0.35);
+  stroke: transparent;
+}
+.pd-night__intro,
+.pd-night__end {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 23svh;
+}
+.pd-night__intro .pd-h2,
+.pd-night__end {
+  font-size: clamp(2.4rem, 1rem + 5.4vw, 6.2rem);
+}
+.pd-night__intro .pd-lead {
+  color: var(--cerneala);
+}
+.pd-night__end {
+  color: var(--zi-cerneala);
+  opacity: 0;
+}
+.pd-night__end span {
+  display: block;
+}
+.pd-night__body {
+  position: absolute;
+  left: 30vw;
+  right: var(--gutter);
+  top: 24.5svh;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  opacity: 0;
+}
+.pd-night__clock {
+  flex: none;
+  width: 2.65em;
+  font-size: clamp(4.4rem, min(11vw, 20svh), 14rem);
+  font-stretch: 70%;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+}
+.pd-night__cue {
+  padding-top: 0.2rem;
+  animation: pd-apare 180ms var(--iese);
+}
+.pd-night__cue h3 {
+  color: var(--na);
+  font-size: clamp(1.7rem, 1.1rem + 1.8vw, 3rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.pd-night__cue p {
+  max-width: 24em;
+  margin-top: 0.7rem;
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.4;
+}
+.pd-night__cue p + p {
+  margin-top: 0.25rem;
+}
+.pd-night__cue b {
+  margin-right: 0.35em;
+  font-weight: 500;
+  opacity: 0.75;
+}
+.pd-night__wave {
+  position: absolute;
+  left: 0;
+  bottom: 20svh;
+  width: 100%;
+  height: 32svh;
+  opacity: calc(1 - var(--day) * 0.45);
+  font-family: var(--font-archivo), sans-serif;
+}
+
+/* --------------------------------------------------------------------- ziua */
+.pd-day {
+  position: relative;
+  z-index: 3;
+  background: var(--zi);
+  color: var(--zi-cerneala);
+}
+.pd-price {
+  padding-block: clamp(4rem, 10vh, 7rem) clamp(5rem, 12vh, 9rem);
+}
+.pd-price .pd-h2 {
+  max-width: 17em;
+}
+/* în design, textul de sub titlu și nota de sub buton țin pe un singur rând la laptop */
+.pd-price .pd-lead {
+  max-width: none;
+}
+.pd-price__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6.5rem);
+  align-items: end;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+.pd-pads legend {
+  margin-bottom: 1rem;
+  font-weight: 620;
+}
+.pd-pads > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border-radius: var(--r-mare);
+  background: var(--ora);
+}
+.pd-pads button {
+  aspect-ratio: 1;
+  display: grid;
+  align-items: end;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-radius: var(--r);
+  background: #243566;
+  color: #d6dff8;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 620;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 -3px 0 rgb(3 6 20 / 0.35);
+  transition: background-color 140ms var(--iese), transform 100ms var(--iese);
+}
+.pd-pads button[aria-pressed="true"] {
+  background: var(--bec);
+  color: var(--zi-cerneala);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -3px 0 rgb(150 80 0 / 0.35);
+}
+.pd-pads button:active {
+  transform: scale(0.95);
+}
+.pd-pads button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+.pd-sum p {
+  font-variant-numeric: tabular-nums;
+}
+.pd-sum span {
+  display: block;
+  color: var(--zi-cerneala-2);
+  font-size: 1.15rem;
+}
+.pd-sum strong {
+  display: block;
+  margin: 0.15rem 0 1.5rem;
+  font-size: clamp(2.2rem, 1.2rem + 2.9vw, 4rem);
+  font-stretch: 112%;
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pd-sum small {
+  display: block;
+  margin-top: 1rem;
+  color: var(--zi-cerneala-2);
+  font-size: 1rem;
+}
+.pd-includes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  margin-top: 1.5rem;
+}
+.pd-includes li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--linie-zi);
+  font-weight: 560;
+}
+
+#intrebari {
+  scroll-margin-top: 2.5rem;
+}
+.pd-faq {
+  padding-block: clamp(3rem, 8vh, 6rem) clamp(5rem, 13vh, 9rem);
+}
+.pd-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6.5rem);
+}
+.pd-faq .pd-h2 {
+  font-size: clamp(1.9rem, 1.1rem + 2.3vw, 3.2rem);
+}
+.pd-faq details {
+  border-top: 1px solid var(--linie-zi);
+}
+.pd-faq details:last-child {
+  border-bottom: 1px solid var(--linie-zi);
+}
+.pd-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.3rem 0;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  font-weight: 660;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+.pd-faq summary::-webkit-details-marker {
+  display: none;
+}
+.pd-faq summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 200ms var(--iese);
+}
+.pd-faq details[open] summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+.pd-faq details p {
+  max-width: 38em;
+  padding-bottom: 1.5rem;
+  color: var(--zi-cerneala-2);
+}
+
+/* ------------------------------------------------------------------ contact */
+.pd-contact {
+  --ct-top: 3rem;
+  --ct-linie: #7687af;
+  --ct-rosu: #b3261e;
+  padding: var(--ct-top) var(--gutter) 3rem;
+}
+/* după salt, panoul stă la ~80 px de sus, sub bară */
+#contact {
+  scroll-margin-top: calc(5rem - var(--ct-top));
+}
+.pd-contact__panel {
+  display: grid;
+  /* pe laptopurile mici textul păstrează destul loc ca titlul să nu se rupă */
+  grid-template-columns: minmax(min(25rem, 48%), 1fr) minmax(0, 39.5rem);
+  gap: clamp(2rem, 4.45vw, 4rem);
+  padding: clamp(2rem, 4.45vw, 4rem);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--ora);
+  color: var(--cerneala);
+}
+.pd-contact__copy {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.pd-contact .pd-h2 {
+  font-size: clamp(2rem, 1.54rem + 1.9vw, 3.6rem);
+  line-height: 1.17;
+}
+/* în engleză rândul din mijloc e mai lung: titlul scade cât să rămână pe trei rânduri */
+.pd-contact:lang(en) .pd-h2 {
+  font-size: min(clamp(2rem, 1.54rem + 1.9vw, 3.6rem), 100cqi / 10.5);
+}
+.pd-contact .pd-lead {
+  color: var(--cerneala-2);
+}
+.pd-contact__notes {
+  position: relative;
+  flex: 1;
+  min-height: 11.5rem;
+  margin-top: 1.75rem;
+}
+.pd-contact__notes p {
+  position: absolute;
+  padding: 12px 18px 11px;
+  border-radius: 4px;
+  background: var(--zi-2);
+  color: var(--zi-cerneala);
+  box-shadow: 0 18px 36px -14px rgb(2 5 18 / 0.8);
+  font-size: 1.125rem;
+  font-weight: 620;
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+.pd-contact__notes span {
+  display: block;
+  color: var(--zi-cerneala-2);
+  font-size: 0.95rem;
+  font-weight: 450;
+  line-height: 1.3125rem;
+}
+.pd-contact__notes p:nth-child(1) {
+  left: 6px;
+  top: 14px;
+  z-index: 2;
+  transform: rotate(-5deg);
+}
+.pd-contact__notes p:nth-child(2) {
+  left: 150px;
+  top: 46px;
+  z-index: 1;
+  background: #d5e0fb;
+  transform: rotate(3deg);
+}
+.pd-contact__notes p:nth-child(3) {
+  left: 48px;
+  top: 126px;
+  z-index: 3;
+  transform: rotate(-2deg);
+}
+.pd-contact__card {
+  position: relative;
+  z-index: 4;
+  align-self: start;
+  container-type: inline-size;
+  padding: clamp(1.25rem, 2.25vw, 2rem) clamp(1rem, 2.25vw, 2rem);
+  border-radius: var(--r-mare);
+  background: var(--zi-2);
+  color: var(--zi-cerneala);
+  box-shadow: 0 30px 60px -28px rgb(2 5 18 / 0.85);
+}
+.pd-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.pd-contact__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+.pd-contact__field label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 640;
+  line-height: 1.5;
+}
+.pd-contact__tag {
+  color: var(--zi-cerneala-2);
+  font-size: 0.95rem;
+  font-weight: 450;
+}
+.pd-contact__field input,
+.pd-contact__field textarea {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--ct-linie);
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--zi-cerneala);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 560;
+}
+.pd-contact__field textarea {
+  height: 7.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 0.875rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.pd-contact__field--email input {
+  height: 3.75rem;
+  border: 2px solid var(--zi-cerneala);
+  font-size: 1.3rem;
+}
+.pd-contact__field--email.is-bad input {
+  border-color: var(--ct-rosu);
+}
+/* focusul general rotunjește la 4 px; câmpurile își păstrează colțurile */
+.pd .pd-contact__field :focus-visible {
+  border-radius: var(--r);
+}
+.pd-contact__error {
+  margin-top: 0.5rem;
+  color: var(--ct-rosu);
+  font-size: 1rem;
+  font-weight: 560;
+  line-height: 1.5;
+}
+.pd-contact__form > .pd-contact__error {
+  margin-top: 0;
+}
+.pd-contact__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pd-contact__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem 1.25rem;
+  margin-top: 0.25rem;
+}
+.pd-contact__actions .pd-btn {
+  font-size: 1.125rem;
+}
+.pd-contact__actions .pd-btn[aria-disabled="true"] {
+  opacity: 0.75;
+  cursor: progress;
+}
+.pd-contact__actions p {
+  color: var(--zi-cerneala-2);
+  font-size: 0.95rem;
+  line-height: 1.375rem;
+}
+.pd-contact__done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 27.8rem;
+}
+.pd-contact__done h3 {
+  font-size: clamp(2rem, 1.72rem + 1.15vw, 2.75rem);
+  font-stretch: 122%;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.07;
+}
+.pd-contact__done h3:focus {
+  outline: none;
+}
+.pd-contact__done p {
+  margin-bottom: 0.75rem;
+  color: var(--zi-cerneala-2);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.pd-contact__done b {
+  color: var(--zi-cerneala);
+  font-weight: 640;
+}
+.pd-contact__again {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ct-linie);
+  color: var(--zi-cerneala);
+  font: inherit;
+  font-size: 1rem;
+  font-stretch: 112%;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .pd-contact__again:hover {
+    background: rgb(20 34 74 / 0.06);
+  }
+}
+/* card îngust (laptop mic, tabletă, telefon): câmpurile unul sub altul */
+@container (max-width: 28rem) {
+  .pd-contact__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pd-contact__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 860px) {
+  .pd-contact {
+    --ct-top: 1.5rem;
+    padding: var(--ct-top) 0.5rem 2rem;
+  }
+  .pd-contact__panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 2rem calc(var(--gutter) - 0.5rem) calc(var(--gutter) - 0.5rem);
+  }
+  .pd-contact .pd-lead {
+    margin-top: 1rem;
+  }
+  .pd-contact__notes {
+    flex: none;
+    height: 5.75rem;
+    min-height: 0;
+    margin-top: 1.25rem;
+  }
+  .pd-contact__notes p:nth-child(1) {
+    left: 4px;
+    top: 8px;
+  }
+  .pd-contact__notes p:nth-child(2) {
+    left: 136px;
+    top: 14px;
+  }
+  .pd-contact__notes p:nth-child(3) {
+    display: none;
+  }
+  .pd-contact__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pd-contact__done {
+    min-height: 13.75rem;
+  }
+}
+
+.pd-final {
+  padding-top: clamp(3rem, 9vh, 6rem);
+  overflow: clip;
+}
+.pd-final__copy {
+  display: grid;
+  justify-items: start;
+}
+.pd-final .pd-h2 {
+  max-width: 14em;
+  font-size: clamp(2.3rem, 1rem + 4.8vw, 5.4rem);
+}
+.pd-final .pd-btn {
+  margin-top: 2rem;
+}
+.pd-strip {
+  height: clamp(15rem, 42vh, 26rem);
+  margin-top: clamp(3rem, 9vh, 5.5rem);
+}
+.pd-foot {
+  padding-block: 2.2rem;
+  color: var(--zi-cerneala-2);
+  font-size: 1rem;
+}
+.pd-foot .pd-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+}
+.pd-foot__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--zi-cerneala);
+  font-stretch: 118%;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+.pd-foot__brand svg {
+  width: 2.9rem;
+}
+.pd-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+.pd-foot nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+
+/* ================================================================== ecrane mici */
+@media (max-width: 1080px) {
+  .pd-nav__links {
+    display: none;
+  }
+  .pd-nav {
+    grid-template-columns: 1fr auto;
+  }
+  .pd-nav__toggle {
+    display: grid !important;
+    place-content: center;
+    gap: 7px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .pd-nav__toggle span {
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 200ms var(--iese);
+  }
+  .pd-nav.is-open .pd-nav__toggle span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+  .pd-nav.is-open .pd-nav__toggle span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+  .pd-nav.is-open {
+    background: var(--noapte) !important;
+    color: var(--cerneala) !important;
+  }
+  .pd-nav.is-open .pd-nav__links {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1.75rem;
+    background: var(--noapte);
+    font-size: 1.35rem;
+    font-weight: 650;
+  }
+  .pd-nav.is-open .pd-nav__links a {
+    min-height: 3.4rem;
+  }
+  .pd-nav__login--menu {
+    display: inline-flex !important;
+  }
+  .pd-nav__login {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .pd-nav__side > .pd-nav__lang {
+    display: none;
+  }
+  .pd-nav__links .pd-nav__lang {
+    display: inline-flex;
+  }
+}
+@media (max-width: 370px) {
+  .pd-nav__mark {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .pd-nav {
+    height: 4rem;
+    gap: 0.5rem;
+  }
+  .pd-nav__side {
+    gap: 0.25rem;
+  }
+  .pd-nav__mark {
+    width: 2.3rem;
+  }
+  .pd-nav__brand {
+    gap: 0.4rem;
+    font-size: 0.96rem;
+  }
+  .pd-nav__side .pd-btn {
+    padding-inline: 0.7rem;
+    font-size: 0.9rem;
+  }
+  .pd-nav__toggle {
+    margin-right: -0.6rem;
+  }
+
+  .pd-hero__stage {
+    --u: calc(53svh / 970);
+    --ht: min(9.55vw, 4.4rem);
+  }
+  .pd-hero__title {
+    top: 5.4rem;
+    max-width: none;
+    right: var(--gutter);
+    font-size: var(--ht);
+  }
+  .pd-hero__copy {
+    top: calc(5.4rem + 3.27 * var(--ht) + 1rem);
+    bottom: auto;
+    right: var(--gutter);
+    width: auto;
+    max-width: 27rem;
+  }
+  .pd-hero__copy .pd-actions {
+    margin-top: 1.1rem;
+  }
+  .pd-rig {
+    right: auto;
+    left: calc(50% - 520 * var(--u));
+  }
+  .pd-hero__grade {
+    background:
+      linear-gradient(180deg, rgb(10 18 48 / 0.92) 0%, rgb(12 21 54 / 0.82) 48%, rgb(16 28 66 / 0.45) 74%, rgb(10 18 48 / 0.7) 100%);
+  }
+
+  .pd-chaos__copy {
+    top: 5.4rem;
+    right: var(--gutter);
+    width: auto;
+  }
+  .pd-chaos__copy .pd-h2 {
+    font-size: clamp(1.8rem, 7.6vw, 2.8rem);
+  }
+  .pd-chaos__copy .pd-lead {
+    margin-top: 0.8rem;
+    font-size: 1.02rem;
+  }
+  .pd-sheet {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: auto;
+    bottom: 2.2svh;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+  .pd-sheet__head {
+    padding: 0.85rem 1.1rem 0.75rem;
+  }
+  .pd-sheet__mark {
+    display: none;
+  }
+  .pd-sheet h3 {
+    font-size: 1.25rem;
+  }
+  .pd-sheet dl {
+    padding: 0.1rem 1.1rem;
+  }
+  .pd-sheet__row {
+    grid-template-columns: 5.4rem 1fr 0.7rem;
+    gap: 0.6rem;
+    min-height: min(2.75rem, 5.3svh);
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .pd-sheet dt {
+    font-size: 0.92rem;
+  }
+  .pd-sheet__foot {
+    padding: 0.6rem 1.1rem 0.75rem;
+  }
+  .pd-frag {
+    max-width: 15rem;
+    font-size: 0.98rem;
+  }
+
+  .pd-portal__grid,
+  .pd-price__grid,
+  .pd-faq__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pd-window__brand,
+  .pd-window__form {
+    padding-inline: 1.15rem;
+  }
+  .pd-window__url {
+    padding-inline: 1.15rem;
+  }
+  .pd-tabs {
+    padding-inline: 0.5rem;
+  }
+
+  .pd-year__stage {
+    --d: 128vw;
+    --cx: 16vw;
+    --y: 47svh;
+  }
+  .pd-needle {
+    width: auto;
+    right: 0;
+  }
+  .pd-year__copy {
+    left: var(--gutter);
+    top: 5.4rem;
+  }
+  .pd-year__copy .pd-h2 {
+    font-size: clamp(1.8rem, 7.6vw, 2.8rem);
+  }
+  .pd-year__copy .pd-lead {
+    display: none;
+  }
+  .pd-event {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    padding: 1.1rem var(--gutter) 1.3rem;
+    background: var(--noapte);
+    border-top: 1px solid var(--linie);
+  }
+  .pd-event__body {
+    min-height: 11.2rem;
+    margin-top: 0.2rem;
+  }
+  .pd-event__month {
+    font-size: 1.15rem;
+  }
+  .pd-event__drag {
+    display: none;
+  }
+  .pd-event__foot {
+    margin-top: 0.4rem;
+    padding-top: 0.6rem;
+  }
+
+  /* axa devine verticală, tot la scară */
+  .pd-axis {
+    height: auto;
+    display: grid;
+    padding-left: 1.75rem;
+  }
+  .pd-axis::before,
+  .pd-axis::after {
+    inset: 0.8rem auto 0.8rem 0;
+    width: 2px;
+    height: auto;
+  }
+  .pd-axis::after {
+    transform-origin: 50% 0;
+    transform: scaleY(clamp(0, calc((var(--sc-p, 0) - 0.25) * 2.4), 1));
+  }
+  .pd-axis li,
+  .pd-axis li:nth-child(n) strong,
+  .pd-axis .pd-mail,
+  .pd-axis li:nth-child(n) .pd-mail {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  .pd-axis li:nth-child(1) {
+    padding-bottom: 5rem;
+  }
+  .pd-axis li:nth-child(2) {
+    padding-bottom: 2.4rem;
+  }
+  .pd-axis li:nth-child(3) {
+    padding-bottom: 1.4rem;
+  }
+  .pd-mail::before,
+  .pd-axis .pd-axis__end::after {
+    display: none;
+  }
+  .pd-axis li:nth-child(n)::before {
+    left: calc(-1.75rem + 1px);
+    top: 0.75rem;
+    margin-left: -8px;
+  }
+  .pd-axis strong {
+    display: block;
+    font-size: 3.2rem;
+  }
+  .pd-mail {
+    margin-top: 0.8rem;
+    max-width: 24rem;
+  }
+  .pd-axis .pd-axis__end strong {
+    display: inline-block;
+    font-size: 1.35rem;
+  }
+  .pd-axis .pd-axis__end p {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--cerneala-2);
+  }
+
+  .pd-night__intro,
+  .pd-night__end {
+    top: 22svh;
+  }
+  .pd-night__body {
+    left: var(--gutter);
+    top: 17svh;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .pd-night__clock {
+    font-size: clamp(5.2rem, 27vw, 9rem);
+  }
+  .pd-night__wave {
+    height: 25svh;
+    bottom: 17svh;
+  }
+  .pd-hill--near {
+    width: 420vw;
+  }
+  .pd-hill--far {
+    width: 330vw;
+    height: 21svh;
+  }
+
+  .pd-pads > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    padding: 0.7rem;
+  }
+  .pd-includes {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0.5rem;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1120px) {
+  .pd-night__body {
+    left: 12vw;
+  }
+}
+
+/* laptopuri scunde */
+@media (min-width: 861px) and (max-height: 760px) {
+  .pd-sheet__head {
+    padding-block: 0.9rem 0.8rem;
+  }
+  .pd-sheet__row {
+    min-height: min(2.9rem, 6.3svh);
+  }
+  .pd-sheet__foot {
+    padding-block: 0.6rem 0.75rem;
+  }
+  .pd-year__stage {
+    --y: 49svh;
+  }
+  .pd-year__copy {
+    top: 6rem;
+  }
+  .pd-year__copy .pd-lead {
+    display: none;
+  }
+  .pd-event__body {
+    min-height: 10.8rem;
+  }
+  .pd-lights {
+    top: 3.6rem;
+    width: 130vw;
+    min-width: 1400px;
+  }
+  .pd-night__body {
+    top: 26svh;
+  }
+  .pd-night__cue p {
+    margin-top: 0.35rem;
+  }
+  .pd-remind {
+    padding-block: 6rem 3rem;
+  }
+  .pd-axis {
+    margin-top: 1.5rem;
+  }
+}
+
+/* ============================================================== mișcare redusă */
+@media (prefers-reduced-motion: reduce) {
+  .pd-wall__track {
+    animation: none;
+  }
+  .pd [data-sc-in],
+  .pd [data-sc-stagger] > * {
+    transform: none;
+    transition-duration: 200ms;
+  }
+  .pd-event__body,
+  .pd-night__cue,
+  .pd-notice.is-new {
+    animation: none;
+  }
+}
